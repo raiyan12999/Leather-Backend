@@ -1,5 +1,6 @@
 package com.raiyan.LeatherBackend.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -17,6 +18,7 @@ public class Products {
     private int weight;
     private String careInstruction;
     @ManyToOne
+    @JsonBackReference
     @JoinColumn(name = "category_id")
     private Categories category;
 

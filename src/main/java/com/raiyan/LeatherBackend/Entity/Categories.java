@@ -1,5 +1,6 @@
 package com.raiyan.LeatherBackend.Entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ public class Categories {
     private String name;
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     @Column(name = "product_id")
     private List<Products> products = new ArrayList<>();
 
