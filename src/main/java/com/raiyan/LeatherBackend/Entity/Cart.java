@@ -1,5 +1,6 @@
 package com.raiyan.LeatherBackend.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
@@ -20,6 +21,11 @@ public class Cart {
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<CartItem> cartItems = new ArrayList<>();
+
+    @OneToOne
+    @JsonBackReference
+    @JoinColumn(name = "user_id")
+    private User user;
 
     Cart(){
         this.createdAt = LocalDateTime.now();
