@@ -16,10 +16,13 @@ public class Products {
     private String color;
     private int weight;
     private String careInstruction;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Categories category;
 
     Products(){}
 
-    Products(String name, int price, String description, String materials, String color, int weight, String careInstruction){
+    Products(String name, int price, String description, String materials, String color, int weight, String careInstruction, Categories category){
         this.name = name;
         this.price = price;
         this.description = description;
@@ -27,6 +30,7 @@ public class Products {
         this.color = color;
         this.weight = weight;
         this.careInstruction = careInstruction;
+        this.category = category;
     }
 
 
@@ -92,5 +96,13 @@ public class Products {
 
     public void setCareInstruction(String careInstruction) {
         this.careInstruction = careInstruction;
+    }
+
+    public Categories getCategory() {
+        return category;
+    }
+
+    public void setCategory(Categories category) {
+        this.category = category;
     }
 }
