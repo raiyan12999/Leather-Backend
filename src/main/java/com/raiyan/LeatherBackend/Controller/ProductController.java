@@ -25,4 +25,9 @@ public class ProductController {
 
         return "Product added successfully!";
     }
+
+    @GetMapping("/{id}")
+    public Products getAProduct(@PathVariable long id){
+        return productService.getSpecificProduct(id);
+    }
 }

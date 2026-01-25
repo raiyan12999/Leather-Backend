@@ -20,4 +20,8 @@ public class ProductService {
     public void addProduct(Products product){
         productRepo.save(product);
     }
+
+    public Products getSpecificProduct (long id){
+        return productRepo.findById(id).orElse(new Products());
+    }
 }

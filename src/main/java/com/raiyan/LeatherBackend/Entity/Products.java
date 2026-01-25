@@ -9,7 +9,7 @@ public class Products {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private String name;
     private int price;
     private String description;
@@ -22,9 +22,9 @@ public class Products {
     @JoinColumn(name = "category_id")
     private Categories category;
 
-    Products(){}
+    public Products(){}
 
-    Products(String name, int price, String description, String materials, String color, int weight, String careInstruction, Categories category){
+    public Products(String name, int price, String description, String materials, String color, int weight, String careInstruction, Categories category){
         this.name = name;
         this.price = price;
         this.description = description;
@@ -36,11 +36,11 @@ public class Products {
     }
 
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
