@@ -36,6 +36,7 @@ public class CartService {
 
         List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
         cart.setCartItems(cartItems);
+        cartItem.setCart(cart);
         System.out.println(cart.getCartItems());
         cartRepo.save(cart);
         return cart;
