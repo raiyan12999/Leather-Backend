@@ -31,14 +31,36 @@ public class CartService {
     public Cart addOrCreateNewCart(long prodId, int quantity){
         Products product = productRepo.findById(prodId).orElse(new Products());
         System.out.println(product.getName());
-        CartItem cartItem = new CartItem(product, quantity);
-        Cart cart = new Cart();
 
-        List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
-        cart.setCartItems(cartItems);
-        cartItem.setCart(cart);
-        System.out.println(cart.getCartItems());
-        cartRepo.save(cart);
-        return cart;
+        // Before making a carItem, you have to check whether
+        // there is already a cartItem with the same product. The following method
+        // finds the specific cartItem based on products name
+        CartItem cartItem = cartItemRepo.filterCartItemByName(product.getName()).orElse(new CartItem());
+        // Because the above function returns optional type
+
+        if(cartItem.getId() != 0){
+              cartItem.setQuantity(quantity);
+              Cart cart = new Cart();
+              List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
+              cart.setCartItems(cartItems);
+              cartItem.setCart(cart);
+              System.out.println(cart.getCartItems());
+              cartRepo.save(cart);
+              return cart;
+        } else {
+            cartItem.setQuantity(quantity);
+            cartItem.setProduct(product);
+            Cart cart = new Cart();
+            List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
+            cart.setCartItems(cartItems);
+            cartItem.setCart(cart);
+            System.out.println(cart.getCartItems());
+            cartRepo.save(cart);
+            return cart;
+
+        }
+
+
+
     }
 }
