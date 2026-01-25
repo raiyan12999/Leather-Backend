@@ -27,7 +27,7 @@ public class Cart {
     @JoinColumn(name = "user_id")
     private User user;
 
-    Cart(){
+    public Cart(){
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     };

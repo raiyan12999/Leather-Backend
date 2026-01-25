@@ -21,10 +21,15 @@ public class CartItem {
     @JsonBackReference
     private Cart cart;
 
-    CartItem(){};
+    public CartItem(){};
 
-    CartItem(Cart cart, Products product, int quantity){
+    public CartItem(Cart cart, Products product, int quantity){
         this.cart = cart;
+        this.product = product;
+        this.quantity = quantity;
+    }
+
+    public CartItem(Products product, int quantity){
         this.product = product;
         this.quantity = quantity;
     }

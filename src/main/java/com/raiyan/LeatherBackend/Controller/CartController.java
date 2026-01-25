@@ -1,12 +1,10 @@
 package com.raiyan.LeatherBackend.Controller;
 
 import com.raiyan.LeatherBackend.Entity.Cart;
+import com.raiyan.LeatherBackend.Entity.Products;
 import com.raiyan.LeatherBackend.Service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,6 +20,12 @@ public class CartController {
         return cartService.getCart();
     }
 
-//    @PostMapping("/add")
+    @PostMapping("/add")
+    public Cart addToCart(@RequestParam long prodId,
+                            @RequestParam int quantity){
+        Cart cart = cartService.addOrCreateNewCart(prodId, quantity);
+        return cart;
+
+    }
 
 }
