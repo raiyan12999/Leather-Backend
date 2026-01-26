@@ -38,29 +38,51 @@ public class CartService {
         CartItem cartItem = cartItemRepo.filterCartItemByName(product.getName()).orElse(new CartItem());
         // Because the above function returns optional type
 
+        // Now to find whether the latest cart exists
+        // Or not (if the cart table is empty)
+
+        Cart cart = cartRepo.getTheLatestCart().orElse(new Cart());
+
+        // The below is considering there is latest cart
         if(cartItem.getId() != 0){
-              cartItem.setQuantity(quantity);
-              Cart cart = new Cart();
-              List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
-              cart.setCartItems(cartItems);
-              cartItem.setCart(cart);
-              System.out.println(cart.getCartItems());
-              cartRepo.save(cart);
-              return cart;
+            cartItem.setQuantity(quantity);
+            List<CartItem> specificCartItems = cart.getCartItems();
+
+            for(CartItem c : specificCartItems){
+                if(c.getProduct().getName().equalsIgnoreCase(product.getName())){
+                    c = cartItem;
+                    c.setCart(cart);
+                    cartRepo.save(cart);
+                    return cart;
+                }
+                cart.getCartItems().add(cartItem);
+                cartItem.setCart(cart);
+                cartRepo.save(cart);
+                return cart;
+            }
+//            System.out.println(cart.getId());
+//            cartItem.setQuantity(quantity);
+//            List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
+//            cart.setCartItems(cartItems);
+//            cartItem.setCart(cart);
+//            System.out.println(cart.getCartItems());
+//            cartRepo.save(cart);
+//            return cart;
         } else {
+            System.out.println(cart.getId());
             cartItem.setQuantity(quantity);
             cartItem.setProduct(product);
-            Cart cart = new Cart();
-            List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
-            cart.setCartItems(cartItems);
+//            List<CartItem> cartItems = new ArrayList<>(Arrays.asList(cartItem));
+//            cart.setCartItems(cartItems);
+            cart.getCartItems().add(cartItem);
             cartItem.setCart(cart);
             System.out.println(cart.getCartItems());
             cartRepo.save(cart);
-            return cart;
+
 
         }
 
-
+        return cart;
 
     }
 }
