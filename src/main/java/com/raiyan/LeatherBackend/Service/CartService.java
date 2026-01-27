@@ -45,6 +45,7 @@ public class CartService {
 
         // The below is considering there is latest cart
         if(cartItem.getId() != 0){
+            // Meaning: If you found a cartItem with a same product name
             cartItem.setQuantity(quantity);
             List<CartItem> specificCartItems = cart.getCartItems();
 
@@ -69,6 +70,7 @@ public class CartService {
 //            cartRepo.save(cart);
 //            return cart;
         } else {
+            // If you didn't find the cartItem with the same product name
             System.out.println(cart.getId());
             cartItem.setQuantity(quantity);
             cartItem.setProduct(product);
