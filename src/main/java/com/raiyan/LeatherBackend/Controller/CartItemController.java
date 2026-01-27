@@ -4,9 +4,7 @@ import com.raiyan.LeatherBackend.Entity.CartItem;
 import com.raiyan.LeatherBackend.Service.CartItemService;
 import com.raiyan.LeatherBackend.Service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,5 +18,12 @@ public class CartItemController {
     @GetMapping
     public List<CartItem> getAllCartItems(){
         return cartItemService.getCartItems();
+    }
+
+    @DeleteMapping("/delete")
+    public String deleteACart(@RequestParam long id){
+        cartItemService.deleteTheCart(id);
+
+        return "Cart Deleted Successfully!";
     }
 }

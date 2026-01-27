@@ -16,4 +16,8 @@ public class CartItemService {
     public List<CartItem> getCartItems(){
         return cartItemRepo.findAll();
     }
+
+    public void deleteTheCart(long id){
+        cartItemRepo.deleteById(id);
+    }
 }
