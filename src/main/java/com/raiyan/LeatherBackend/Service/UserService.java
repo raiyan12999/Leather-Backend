@@ -21,4 +21,8 @@ public class UserService {
     public void addAUser(User user){
         userRepo.save(user);
     }
+
+    public User getAUser(long id){
+        return userRepo.findById(id).orElse(new User());
+    }
 }
