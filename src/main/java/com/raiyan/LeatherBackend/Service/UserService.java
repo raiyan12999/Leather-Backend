@@ -17,4 +17,8 @@ public class UserService {
     public List<User> getUsers(){
         return userRepo.findAll();
     }
+
+    public void addAUser(User user){
+        userRepo.save(user);
+    }
 }
