@@ -28,4 +28,10 @@ public class CartController {
 
     }
 
+    @DeleteMapping("/delete/{id}")
+    public String DeleteCart(@PathVariable long id){
+        cartService.deleteTheCart(id);
+        return "Cart Deleted successfully";
+    }
+
 }

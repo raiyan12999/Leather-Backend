@@ -85,4 +85,8 @@ public class CartService {
         return cart;
 
     }
+
+    public void deleteTheCart(long id){
+        cartRepo.deleteById(id);
+    }
 }
