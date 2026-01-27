@@ -18,6 +18,7 @@ public class Products {
     private String description;
     private String materials;
     private String color;
+    private String imagePath;
     private int weight;
     private String careInstruction;
     @ManyToOne
@@ -122,5 +123,13 @@ public class Products {
 
     public void setCartItems(List<CartItem> cartItems) {
         this.cartItems = cartItems;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 }
