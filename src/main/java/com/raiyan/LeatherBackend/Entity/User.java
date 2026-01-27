@@ -33,6 +33,13 @@ public class User {
         this.cart = cart;
     }
 
+    public User(String name, String phone, String address, String city){
+        this.name = name;
+        this.phone = phone;
+        this.address = address;
+        this.city = city;
+    }
+
     public Long getId() {
         return id;
     }
