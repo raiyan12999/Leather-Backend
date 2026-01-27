@@ -27,7 +27,14 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public User getUser(@PathVariable long id){
+    public User getUser(@PathVariable Long id){
         return userService.getAUser(id);
+    }
+
+    @DeleteMapping("/delete")
+    public String deleteUser(@RequestParam Long id){
+
+        userService.deleteAUser(id);
+        return "User deleted successfully!";
     }
 }

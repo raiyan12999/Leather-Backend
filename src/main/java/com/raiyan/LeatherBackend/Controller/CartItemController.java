@@ -21,7 +21,7 @@ public class CartItemController {
     }
 
     @DeleteMapping("/delete")
-    public String deleteACart(@RequestParam long id){
+    public String deleteACart(@RequestParam Long id){
         cartItemService.deleteTheCart(id);
 
         return "Cart Deleted Successfully!";

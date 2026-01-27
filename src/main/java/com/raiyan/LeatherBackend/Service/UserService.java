@@ -22,7 +22,11 @@ public class UserService {
         userRepo.save(user);
     }
 
-    public User getAUser(long id){
+    public User getAUser(Long id){
         return userRepo.findById(id).orElse(new User());
+    }
+
+    public void deleteAUser(Long id){
+        userRepo.deleteById(id);
     }
 }

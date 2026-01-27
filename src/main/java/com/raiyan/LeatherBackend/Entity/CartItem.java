@@ -8,9 +8,10 @@ public class CartItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private int quantity;
+
 
     @ManyToOne
     @JoinColumn(name="product_id")
@@ -21,6 +22,8 @@ public class CartItem {
     @JoinColumn(name = "cart_id")
     @JsonBackReference("cart-cartItems")
     private Cart cart;
+
+
 
     public CartItem(){};
 
@@ -43,11 +46,11 @@ public class CartItem {
         this.quantity = quantity;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -65,5 +68,9 @@ public class CartItem {
 
     public void setCart(Cart cart) {
         this.cart = cart;
+    }
+
+    public int getSubtotal(){
+        return product.getPrice() * quantity;
     }
 }

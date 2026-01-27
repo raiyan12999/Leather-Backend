@@ -28,7 +28,7 @@ public class CartService {
         return cartRepo.findAll();
     }
 
-    public Cart addOrCreateNewCart(long prodId, int quantity){
+    public Cart addOrCreateNewCart(Long prodId, int quantity){
         Products product = productRepo.findById(prodId).orElse(new Products());
         System.out.println(product.getName());
 
@@ -44,7 +44,7 @@ public class CartService {
         Cart cart = cartRepo.getTheLatestCart().orElse(new Cart());
 
         // The below is considering there is latest cart
-        if(cartItem.getId() != 0){
+        if(cartItem.getId() != null){
             // Meaning: If you found a cartItem with a same product name
             cartItem.setQuantity(quantity);
             List<CartItem> specificCartItems = cart.getCartItems();
@@ -88,7 +88,7 @@ public class CartService {
 
     }
 
-    public void deleteTheCart(long id){
+    public void deleteTheCart(Long id){
         cartRepo.deleteById(id);
     }
 }

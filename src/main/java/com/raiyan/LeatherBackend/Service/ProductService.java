@@ -21,11 +21,11 @@ public class ProductService {
         productRepo.save(product);
     }
 
-    public Products getSpecificProduct (long id){
+    public Products getSpecificProduct (Long id){
         return productRepo.findById(id).orElse(new Products());
     }
 
-    public void deleteTheProduct (long id){
+    public void deleteTheProduct (Long id){
         productRepo.deleteById(id);
     }
 }

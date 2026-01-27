@@ -21,7 +21,7 @@ public class CartController {
     }
 
     @PostMapping("/add")
-    public Cart addToCart(@RequestParam long prodId,
+    public Cart addToCart(@RequestParam Long prodId,
                             @RequestParam int quantity){
         Cart cart = cartService.addOrCreateNewCart(prodId, quantity);
         return cart;
@@ -29,7 +29,7 @@ public class CartController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public String DeleteCart(@PathVariable long id){
+    public String DeleteCart(@PathVariable Long id){
         cartService.deleteTheCart(id);
         return "Cart Deleted successfully";
     }

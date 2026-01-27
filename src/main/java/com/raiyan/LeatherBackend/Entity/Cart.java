@@ -13,7 +13,7 @@ public class Cart {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -41,11 +41,11 @@ public class Cart {
         this.cartItems = cartItems;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -63,5 +63,14 @@ public class Cart {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public int getTotal(){
+        int totalPrice = 0;
+        for(CartItem c : cartItems){
+            totalPrice = totalPrice + c.getSubtotal();
+        }
+
+        return totalPrice;
     }
 }
