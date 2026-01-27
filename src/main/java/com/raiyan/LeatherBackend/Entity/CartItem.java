@@ -13,6 +13,7 @@ public class CartItem {
     private int quantity;
 
     @ManyToOne
+    @JoinColumn(name="product_id")
     @JsonBackReference
     private Products product;
 

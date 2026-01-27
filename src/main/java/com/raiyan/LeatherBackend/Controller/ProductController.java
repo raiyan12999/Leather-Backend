@@ -30,4 +30,11 @@ public class ProductController {
     public Products getAProduct(@PathVariable long id){
         return productService.getSpecificProduct(id);
     }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteAProduct(@PathVariable long id){
+
+        productService.deleteTheProduct(id);
+        return "Product deleted successfully!";
+    }
 }

@@ -1,7 +1,10 @@
 package com.raiyan.LeatherBackend.Entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -21,6 +24,10 @@ public class Products {
     @JsonBackReference
     @JoinColumn(name = "category_id")
     private Categories category;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<CartItem> cartItems;
 
     public Products(){}
 
@@ -106,5 +113,14 @@ public class Products {
 
     public void setCategory(Categories category) {
         this.category = category;
+    }
+
+
+    public List<CartItem> getCartItems() {
+        return cartItems;
+    }
+
+    public void setCartItems(List<CartItem> cartItems) {
+        this.cartItems = cartItems;
     }
 }

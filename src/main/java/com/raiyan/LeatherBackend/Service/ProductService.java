@@ -24,4 +24,8 @@ public class ProductService {
     public Products getSpecificProduct (long id){
         return productRepo.findById(id).orElse(new Products());
     }
+
+    public void deleteTheProduct (long id){
+        productRepo.deleteById(id);
+    }
 }
