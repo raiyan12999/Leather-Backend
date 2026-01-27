@@ -16,12 +16,16 @@ public class User {
     private String city;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonManagedReference("user-cart")
     private Cart cart;
 
-    User(){}
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("user-order")
+    private Order order;
 
-    User(String name, String phone, String address, String city, Cart cart){
+    public User(){}
+
+    public User(String name, String phone, String address, String city, Cart cart){
         this.name = name;
         this.phone = phone;
         this.address = address;
@@ -75,5 +79,13 @@ public class User {
 
     public void setCart(Cart cart) {
         this.cart = cart;
+    }
+
+    public Order getOrder() {
+        return order;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
     }
 }

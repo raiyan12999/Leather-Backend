@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,14 +22,15 @@ public class Products {
     private String imagePath;
     private int weight;
     private String careInstruction;
+
     @ManyToOne
-    @JsonBackReference
+    @JsonBackReference("category-products")
     @JoinColumn(name = "category_id")
     private Categories category;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
-    private List<CartItem> cartItems;
+    @JsonManagedReference("product-cartItems")
+    private List<CartItem> cartItems = new ArrayList<>();
 
     public Products(){}
 

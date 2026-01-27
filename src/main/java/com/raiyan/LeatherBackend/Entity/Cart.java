@@ -19,11 +19,11 @@ public class Cart {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonManagedReference("cart-cartItems")
     private List<CartItem> cartItems = new ArrayList<>();
 
     @OneToOne
-    @JsonBackReference
+    @JsonBackReference("user-cart")
     @JoinColumn(name = "user_id")
     private User user;
 

@@ -14,12 +14,12 @@ public class CartItem {
 
     @ManyToOne
     @JoinColumn(name="product_id")
-    @JsonBackReference
+    @JsonBackReference("product-cartItems")
     private Products product;
 
     @ManyToOne
     @JoinColumn(name = "cart_id")
-    @JsonBackReference
+    @JsonBackReference("cart-cartItems")
     private Cart cart;
 
     public CartItem(){};

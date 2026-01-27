@@ -16,13 +16,13 @@ public class Categories {
     private String name;
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonManagedReference("category-products")
     @Column(name = "product_id")
     private List<Products> products = new ArrayList<>();
 
-    Categories(){}
+    public Categories(){}
 
-    Categories(String name, List<Products> products){
+    public Categories(String name, List<Products> products){
         this.name = name;
         this.products = products;
     }

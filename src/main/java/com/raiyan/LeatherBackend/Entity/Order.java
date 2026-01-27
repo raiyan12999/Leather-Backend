@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "orders")
 public class Order {
 
     @Id
@@ -19,15 +20,15 @@ public class Order {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
+    @JsonManagedReference("order-orderItems")
     private List<OrderItem> orderItems = new ArrayList<>();
 
     @OneToOne
-    @JsonBackReference
+    @JsonBackReference("user-order")
     @JoinColumn(name = "user_id")
     private User user;
 
-    Order(){
+    public Order(){
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     };

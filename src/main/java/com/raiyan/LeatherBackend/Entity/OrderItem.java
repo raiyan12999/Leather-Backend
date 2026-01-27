@@ -13,17 +13,18 @@ public class OrderItem {
     private int quantity;
 
     @ManyToOne
-    @JsonBackReference
+    @JsonBackReference("product-orderItems")
+    @JoinColumn(name = "product_id")
     private Products product;
 
     @ManyToOne
     @JoinColumn(name = "order_id")
-    @JsonBackReference
+    @JsonBackReference("order-orderItems")
     private Order order;
 
-    OrderItem(){};
+    public OrderItem(){};
 
-    OrderItem(Order order, Products product, int quantity){
+    public OrderItem(Order order, Products product, int quantity){
         this.order = order;
         this.product = product;
         this.quantity = quantity;
